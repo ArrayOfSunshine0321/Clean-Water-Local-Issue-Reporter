@@ -1,0 +1,1366 @@
+/* ============================================================================
+   CLEAN WATER & LOCAL ISSUE REPORTER (SDG 6)
+   Professional Dark Ocean Telemetry + Liquid Water VFX Stylesheet
+   ============================================================================ */
+
+:root {
+  --bg-abyss: #050a14;
+  --bg-surface: rgba(11, 21, 38, 0.8);
+  --bg-elevated: rgba(17, 31, 54, 0.86);
+  --bg-input: rgba(7, 14, 26, 0.92);
+  --primary: #0ea5e9;
+  --cyan-neon: #38bdf8;
+  --teal-neon: #2dd4bf;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --error: #f87171;
+  --error-glow: rgba(248, 113, 113, 0.25);
+  --success: #34d399;
+  --success-glow: rgba(52, 211, 153, 0.25);
+  --warning: #fbbf24;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================================
+   1. DEEP OCEAN AMBIENT BACKGROUND WITH UNDERWATER CAUSTICS
+   ============================================================================ */
+body {
+  position: relative;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-abyss);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(14, 165, 233, 0.16), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(45, 212, 191, 0.12), transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(2, 132, 199, 0.14), transparent 48%),
+    linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ============================================================================
+   2. RISING BIOLUMINESCENT WATER BUBBLES (AMBIENT DEPTH VFX)
+   ============================================================================ */
+.water-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.water-bubbles span {
+  position: absolute;
+  bottom: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(186, 230, 253, 0.45), rgba(14, 165, 233, 0.06) 65%, transparent);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+  animation: bubbleRise linear infinite;
+}
+
+.water-bubbles span:nth-child(1)  { left: 7%;  width: 14px; height: 14px; animation-duration: 14s; animation-delay: 0s; }
+.water-bubbles span:nth-child(2)  { left: 18%; width: 22px; height: 22px; animation-duration: 19s; animation-delay: 2s; }
+.water-bubbles span:nth-child(3)  { left: 29%; width: 10px; height: 10px; animation-duration: 12s; animation-delay: 4s; }
+.water-bubbles span:nth-child(4)  { left: 41%; width: 26px; height: 26px; animation-duration: 22s; animation-delay: 1s; }
+.water-bubbles span:nth-child(5)  { left: 53%; width: 16px; height: 16px; animation-duration: 16s; animation-delay: 5s; }
+.water-bubbles span:nth-child(6)  { left: 64%; width: 12px; height: 12px; animation-duration: 13s; animation-delay: 3s; }
+.water-bubbles span:nth-child(7)  { left: 75%; width: 24px; height: 24px; animation-duration: 20s; animation-delay: 6s; }
+.water-bubbles span:nth-child(8)  { left: 84%; width: 15px; height: 15px; animation-duration: 15s; animation-delay: 2.5s; }
+.water-bubbles span:nth-child(9)  { left: 92%; width: 19px; height: 19px; animation-duration: 18s; animation-delay: 7s; }
+.water-bubbles span:nth-child(10) { left: 47%; width: 9px;  height: 9px;  animation-duration: 11s; animation-delay: 8s; }
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(18px) scale(1);
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-112vh) translateX(-16px) scale(1.12);
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+   4. HEADER WITH MULTI-LAYERED PARALLAX LIQUID WAVES
+   ============================================================================ */
+.app-header {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #07192e 0%, #09243f 65%, #0a2d4d 100%);
+  padding: 32px 0 68px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Underwater caustic shimmer overlay in header */
+.app-header::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 35% 40%, rgba(56, 189, 248, 0.2), transparent 55%),
+              radial-gradient(circle at 70% 50%, rgba(45, 212, 191, 0.16), transparent 50%);
+  filter: blur(24px);
+  animation: causticFlow 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes causticFlow {
+  0% { transform: translate(-4%, -2%) rotate(0deg); }
+  100% { transform: translate(4%, 3%) rotate(6deg); }
+}
+
+.header-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.waves-svg {
+  display: block;
+  width: 100%;
+  height: 54px;
+}
+
+.wave-parallax > use {
+  animation: moveForever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+.wave-parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+.wave-parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+.wave-parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+.wave-parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 18s;
+}
+
+@keyframes moveForever {
+  0% { transform: translate3d(-90px, 0, 0); }
+  100% { transform: translate3d(85px, 0, 0); }
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  animation: headerEntrance 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes headerEntrance {
+  from { opacity: 0; transform: translateY(-18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sdg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: var(--cyan-neon);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.22);
+}
+
+.app-header h1 {
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(95deg, #ffffff 20%, #bae6fd 65%, #5eead4 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+.cookie-banner {
+  margin-top: 8px;
+  font-size: 0.83rem;
+  color: var(--teal-neon);
+  font-weight: 600;
+}
+
+.student-meta {
+  background: rgba(11, 24, 44, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  text-align: right;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.student-meta strong {
+  color: var(--text-primary);
+}
+
+.student-meta:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.session-badge {
+  margin-top: 7px;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: var(--cyan-neon);
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   5. OBSIDIAN GLASSMORPHIC CARDS & LIQUID SURFACE SHIMMER
+   ============================================================================ */
+.card {
+  position: relative;
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(56, 189, 248, 0.14);
+  margin-bottom: 24px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  animation: panelSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.weather-section { animation-delay: 0.06s; }
+.form-section    { animation-delay: 0.14s; }
+.tickets-section { animation-delay: 0.22s; }
+.bom-section     { animation-delay: 0.30s; }
+
+.card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.55),
+    0 0 26px rgba(14, 165, 233, 0.1),
+    inset 0 1px 0 rgba(56, 189, 248, 0.24);
+}
+
+@keyframes panelSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--text-primary);
+}
+
+/* ============================================================================
+   6. LIVE RADAR WEATHER & BOM TELEMETRY TILES
+   ============================================================================ */
+.status-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.status-text::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal-neon);
+  box-shadow: 0 0 8px var(--teal-neon);
+  animation: telemetryPing 2s infinite;
+}
+
+@keyframes telemetryPing {
+  0%   { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75); }
+  70%  { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+}
+
+.weather-grid,
+.bom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.weather-box,
+.bom-box {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--cyan-neon);
+  padding: 14px 16px;
+  border-radius: 10px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bom-box {
+  border-left-color: var(--teal-neon);
+}
+
+.weather-box:hover,
+.bom-box:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(14, 165, 233, 0.15);
+}
+
+/* Water caustic light sweep across tiles */
+.weather-box::after,
+.bom-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.14), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+}
+
+.weather-box:hover::after,
+.bom-box:hover::after {
+  left: 140%;
+}
+
+.weather-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 5px;
+}
+
+.weather-box strong,
+.bom-box strong {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ============================================================================
+   7. MAIN 2-COLUMN LAYOUT & DARK PRECISION INPUTS
+   ============================================================================ */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.form-hint {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.form-hint strong {
+  color: var(--cyan-neon);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+select option {
+  background: #0d1626;
+  color: var(--text-primary);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cyan-neon);
+  background: #0a1222;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22), 0 0 18px rgba(14, 165, 233, 0.16);
+}
+
+input.input-valid,
+select.input-valid,
+textarea.input-valid {
+  border-color: var(--success);
+  background-color: rgba(16, 185, 129, 0.08);
+  box-shadow: 0 0 0 3px var(--success-glow);
+}
+
+input.input-invalid,
+select.input-invalid,
+textarea.input-invalid {
+  border-color: var(--error);
+  background-color: rgba(239, 68, 68, 0.08);
+  box-shadow: 0 0 0 3px var(--error-glow);
+  animation: errorShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes errorShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+.error-msg {
+  display: block;
+  color: var(--error);
+  font-size: 0.79rem;
+  font-weight: 600;
+  min-height: 18px;
+  margin-top: 4px;
+}
+
+.char-counter {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.char-counter.valid-count {
+  color: var(--success);
+}
+
+/* ============================================================================
+   8. LUMINOUS LIQUID BUTTONS
+   ============================================================================ */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-primary::before,
+.btn-secondary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-25deg);
+  animation: sheenSweep 4.5s infinite;
+}
+
+@keyframes sheenSweep {
+  0%   { left: -120%; }
+  22%  { left: 150%; }
+  100% { left: 150%; }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #ffffff;
+  flex: 1;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
+  color: #042f2e;
+  font-size: 0.84rem;
+  padding: 9px 15px;
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline {
+  background: rgba(30, 41, 59, 0.65);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn:hover,
+.btn-hovered {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.42);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ============================================================================
+   9. FILTER PILLS & DARK TELEMETRY TICKET CARDS
+   ============================================================================ */
+.count-badge {
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--cyan-neon);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  padding: 7px 16px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--cyan-neon);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+}
+
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 620px;
+  overflow-y: auto;
+  padding: 4px 6px 8px 2px;
+}
+
+.tickets-list::-webkit-scrollbar {
+  width: 6px;
+}
+.tickets-list::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 10px;
+}
+.tickets-list::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 10px;
+}
+.tickets-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.6);
+}
+
+.ticket-card {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--warning);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--bg-elevated);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: ticketSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ticketSlideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.ticket-card.resolved {
+  border-left-color: var(--success);
+  background: rgba(13, 31, 34, 0.78);
+}
+
+.ticket-card:hover,
+.ticket-card.card-hovered {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(14, 165, 233, 0.12);
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ticket-id {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: "Consolas", "Courier New", monospace;
+  color: var(--cyan-neon);
+}
+
+.status-badge {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: var(--warning);
+  animation: amberPulse 2.4s infinite;
+}
+
+@keyframes amberPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+  70%  { box-shadow: 0 0 0 7px rgba(251, 191, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+}
+
+.status-resolved {
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: var(--success);
+}
+
+.ticket-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.ticket-meta {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.ticket-meta strong {
+  color: var(--text-primary);
+}
+
+.ticket-desc {
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  color: #cbd5e1;
+}
+
+.resolution-note {
+  font-size: 0.83rem;
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 3px solid var(--success);
+  color: #6ee7b7;
+  padding: 7px 11px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+.ticket-footer strong {
+  color: var(--text-secondary);
+}
+
+.ticket-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-resolve {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--success);
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-resolve:hover {
+  background: var(--success);
+  color: #022c22;
+  box-shadow: 0 0 14px var(--success-glow);
+}
+
+.btn-delete {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: var(--error);
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+  background: var(--error);
+  color: #ffffff;
+  box-shadow: 0 0 14px var(--error-glow);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 38px 18px;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.55);
+  border-radius: 12px;
+  border: 1px dashed rgba(56, 189, 248, 0.3);
+}
+
+.empty-state strong {
+  color: var(--text-primary);
+}
+
+/* ============================================================================
+   10. FOOTER & RESPONSIVE BREAKPOINTS
+   ============================================================================ */
+.app-footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 22px 0 30px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .student-meta {
+    text-align: left;
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+   11. MULTI-PAGE ADDITIONS (NAVIGATION BAR, HOME INFO CARDS, LINK BUTTONS)
+   ============================================================================ */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  animation: headerEntrance 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.nav-link {
+  text-decoration: none;
+  padding: 8px 18px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  border-color: var(--cyan-neon);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.nav-link.active {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+}
+
+/* Narrower layout for the form page */
+.page-narrow {
+  max-width: 820px;
+}
+
+.stats-section { animation-delay: 0.14s; }
+.info-section  { animation-delay: 0.22s; }
+
+.info-intro {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.info-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--teal-neon);
+  padding: 14px 16px;
+  border-radius: 10px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-box:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(14, 165, 233, 0.15);
+}
+
+.info-box h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.info-box p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Links that look like buttons */
+a.btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.stats-section .form-actions {
+  margin-top: 18px;
+}
+
+
+
+/* ============================================================================
+   12. EXTRA MOTION & CREATIVE WATER DETAILS
+   CSS ONLY — no JavaScript changes required
+   ============================================================================ */
+
+/* A slow underwater colour drift keeps the background feeling alive. */
+body {
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  animation: oceanAtmosphere 18s ease-in-out infinite alternate;
+}
+
+@keyframes oceanAtmosphere {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 2% 1%, -2% 2%, 1% -2%, 0 0, 0 0;
+  }
+}
+
+/* Soft moving light across the header, without affecting its content. */
+.app-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(125, 211, 252, 0.07) 42%,
+    rgba(45, 212, 191, 0.10) 50%,
+    transparent 75%
+  );
+  transform: translateX(-100%);
+  animation: headerLightSweep 12s ease-in-out infinite;
+}
+
+@keyframes headerLightSweep {
+  0%, 55% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Give navigation a tiny waterline that grows on hover. */
+.nav-link {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cyan-neon), var(--teal-neon));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link.active::after {
+  opacity: 0;
+}
+
+/* Cards get a subtle illuminated edge and a gentle lift. */
+.card,
+.info-box,
+.ticket-card,
+.weather-box,
+.bom-box {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.card {
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.75), transparent);
+  pointer-events: none;
+  animation: cardTopGlint 9s ease-in-out infinite;
+}
+
+@keyframes cardTopGlint {
+  0%, 65% { left: -130%; }
+  100% { left: 150%; }
+}
+
+.info-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.info-box::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  right: -65px;
+  top: -65px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.16), transparent 70%);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.info-box:hover::after {
+  transform: scale(2.2);
+  opacity: 1;
+}
+
+/* Buttons feel more responsive with a small glow on hover. */
+.btn,
+.btn-resolve,
+.btn-delete,
+.filter-btn {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  box-shadow:
+    0 10px 28px rgba(14, 165, 233, 0.38),
+    0 0 18px rgba(45, 212, 191, 0.18);
+}
+
+.filter-btn:hover,
+.btn-resolve:hover,
+.btn-delete:hover {
+  transform: translateY(-2px);
+}
+
+/* Focus rings are clearer for keyboard users. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cyan-neon);
+  outline-offset: 3px;
+}
+
+/* Ticket cards arrive with a little more depth. */
+.ticket-card {
+  transform-origin: center;
+}
+
+.ticket-card:hover {
+  transform: translateY(-4px) scale(1.006);
+}
+
+/* Slightly livelier status indicator, while retaining the existing colours. */
+.status-pending,
+.status-resolved {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.025);
+}
+
+/* Make the footer line fade softly into the page. */
+.app-footer {
+  position: relative;
+}
+
+.app-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.42), rgba(45, 212, 191, 0.42), transparent);
+}
+
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the extra effects subtle on smaller screens. */
+@media (max-width: 600px) {
+  .app-header::after {
+    opacity: 0.25;
+  }
+
+  .card::before {
+    animation-duration: 13s;
+  }
+
+  .ticket-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ============================================================================
+   EXTRA FINISH: GLITTERING LIGHT + MORE VISIBLE WATER MOVEMENT
+   CSS-only enhancement. No HTML or JavaScript changes are required.
+   ============================================================================ */
+
+/* Fine underwater sparkles drifting across the background. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -35%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.95) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(125,211,252,0.9) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(94,234,212,0.85) 0 1px, transparent 1.8px),
+    radial-gradient(ellipse at 50% 50%, rgba(14,165,233,0.10), transparent 62%);
+  background-size: 93px 111px, 157px 139px, 211px 187px, 100% 100%;
+  background-position: 0 0, 35px 62px, 91px 18px, center;
+  animation: sparkleDrift 26s linear infinite, sparkleTwinkle 4.8s ease-in-out infinite alternate;
+}
+
+/* Slow-moving caustic light patterns, like sunlight refracting underwater. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.17;
+  background:
+    radial-gradient(ellipse at 18% 35%, rgba(103,232,249,0.30), transparent 24%),
+    radial-gradient(ellipse at 72% 22%, rgba(45,212,191,0.22), transparent 22%),
+    radial-gradient(ellipse at 58% 78%, rgba(56,189,248,0.24), transparent 28%),
+    repeating-radial-gradient(ellipse at 48% 52%, transparent 0 35px, rgba(125,211,252,0.09) 37px 39px, transparent 42px 78px);
+  filter: blur(13px);
+  animation: waterLightFlow 22s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleDrift {
+  0% { transform: translate3d(-1.5%, -1%, 0) rotate(0deg); }
+  50% { transform: translate3d(1.5%, 1%, 0) rotate(2deg); }
+  100% { transform: translate3d(-1.5%, -1%, 0) rotate(0deg); }
+}
+
+@keyframes sparkleTwinkle {
+  0% { opacity: 0.22; }
+  45% { opacity: 0.48; }
+  100% { opacity: 0.30; }
+}
+
+@keyframes waterLightFlow {
+  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(3%, -1%, 0) scale(1.02); }
+}
+
+/* Give each existing bubble a brighter glassy rim and a tiny travelling glint. */
+.water-bubbles span {
+  border-color: rgba(186, 230, 253, 0.42);
+  box-shadow:
+    0 0 12px rgba(56,189,248,0.22),
+    0 0 25px rgba(45,212,191,0.10),
+    inset 2px 2px 5px rgba(255,255,255,0.16);
+  animation-name: bubbleRiseShimmer;
+}
+
+.water-bubbles span::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  top: 22%;
+  left: 24%;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 0 7px 2px rgba(186,230,253,0.65);
+  animation: bubbleGlint 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes bubbleRiseShimmer {
+  0% { transform: translate3d(0, 0, 0) scale(0.78); opacity: 0; }
+  12% { opacity: 0.7; }
+  38% { transform: translate3d(16px, -42vh, 0) scale(1); }
+  68% { transform: translate3d(-12px, -76vh, 0) scale(1.08); opacity: 0.55; }
+  100% { transform: translate3d(10px, -112vh, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes bubbleGlint {
+  from { opacity: 0.25; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1.35); }
+}
+
+/* Make the existing layered header waves feel fuller and more fluid. */
+.header-waves {
+  height: 72px;
+  filter: drop-shadow(0 -3px 9px rgba(56,189,248,0.16));
+}
+
+.waves-svg {
+  height: 72px;
+}
+
+.wave-parallax > use:nth-child(1) { animation-duration: 8s; }
+.wave-parallax > use:nth-child(2) { animation-duration: 11s; }
+.wave-parallax > use:nth-child(3) { animation-duration: 15s; }
+.wave-parallax > use:nth-child(4) { animation-duration: 20s; }
+
+/* A restrained glitter sweep on cards and primary actions. */
+.card:hover,
+.info-box:hover,
+.ticket-card:hover {
+  box-shadow:
+    0 12px 34px rgba(0,0,0,0.28),
+    0 0 18px rgba(56,189,248,0.13),
+    0 0 30px rgba(45,212,191,0.07);
+}
+
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-secondary::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 45%;
+  height: 220%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  pointer-events: none;
+  transition: left 0.75s ease;
+}
+
+.btn-primary:hover::after,
+.btn-secondary:hover::after {
+  left: 140%;
+}
+
+@media (max-width: 600px) {
+  body::before { opacity: 0.25; }
+  body::after { opacity: 0.10; }
+  .header-waves,
+  .waves-svg { height: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .water-bubbles span,
+  .water-bubbles span::after {
+    animation: none !important;
+  }
+}

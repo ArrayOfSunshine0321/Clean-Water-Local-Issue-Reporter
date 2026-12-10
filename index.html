@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Clean Water &amp; Local Issue Reporter (SDG 6)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Rising Bioluminescent Water Bubbles -->
+  <div class="water-bubbles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Header Section with Layered Liquid Water Waves -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-content">
+        <div>
+          <span class="sdg-badge">UN SDG 6: Clean Water &amp; Sanitation</span>
+          <h1>Clean Water &amp; Local Issue Reporter</h1>
+          <p class="subtitle">Report water leaks, contamination, and drainage issues in your community</p>
+          <p id="welcomeCookieBanner" class="cookie-banner"></p>
+        </div>
+        <div class="student-meta">
+          <p><strong>Developed by:</strong></p>
+          <p>Chavan Jidnyasa (58) &amp; Pal Chheda (50)</p>
+          <p id="sessionStats" class="session-badge"></p>
+        </div>
+      </div>
+
+      <!-- Navigation between pages -->
+      <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+          <a class="nav-link" href="report.html">Report an Issue</a>
+          <a class="nav-link" href="tickets.html">Tickets</a>
+          <a class="nav-link" href="diagnostics.html">Diagnostics</a>
+      </nav>
+    </div>
+
+    <!-- Multi-Layered Animated SVG Liquid Waves -->
+    <div class="header-waves" aria-hidden="true">
+      <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+        <defs>
+          <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+        </defs>
+        <g class="wave-parallax">
+          <use href="#gentle-wave" x="48" y="0" fill="rgba(14, 165, 233, 0.22)" />
+          <use href="#gentle-wave" x="48" y="3" fill="rgba(45, 212, 191, 0.18)" />
+          <use href="#gentle-wave" x="48" y="5" fill="rgba(56, 189, 248, 0.15)" />
+          <use href="#gentle-wave" x="48" y="7" fill="#050a14" />
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CO4: Browser APIs (Geolocation + Fetch API for Weather & Reverse Geocoding) -->
+    <section class="card weather-section" aria-labelledby="weather-heading">
+      <div class="section-header">
+        <h2 id="weather-heading">Live Local Rainfall &amp; Location Status (Web APIs)</h2>
+        <button type="button" id="detectLocationBtn" class="btn btn-secondary">
+          Refresh Location &amp; Weather
+        </button>
+      </div>
+      <p id="locationStatus" class="status-text">Detecting your location automatically...</p>
+
+      <div class="weather-grid">
+        <div class="weather-box">
+          <span class="weather-label">Detected Area</span>
+          <strong id="detectedCity">Waiting for GPS...</strong>
+        </div>
+        <div class="weather-box">
+          <span class="weather-label">Live Rainfall</span>
+          <strong id="rainfallValue">-- mm</strong>
+        </div>
+        <div class="weather-box">
+          <span class="weather-label">Temperature</span>
+          <strong id="tempValue">-- °C</strong>
+        </div>
+        <div class="weather-box">
+          <span class="weather-label">Rainfall-Based Indicator</span>
+          <strong id="riskLevel">--</strong>
+        </div>
+      </div>
+      <p class="form-hint">This indicator uses current rainfall only. It is not a flood or waterlogging prediction.</p>
+    </section>
+
+    <!-- Summary of saved complaints (read from Local Storage) -->
+    <section class="card stats-section" aria-labelledby="stats-heading">
+      <div class="section-header">
+        <h2 id="stats-heading">Community Report Summary</h2>
+      </div>
+      <div class="weather-grid">
+        <div class="weather-box">
+          <span class="weather-label">Total Complaints</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="weather-box">
+          <span class="weather-label">Pending</span>
+          <strong id="statPending">0</strong>
+        </div>
+        <div class="weather-box">
+          <span class="weather-label">Resolved</span>
+          <strong id="statResolved">0</strong>
+        </div>
+      </div>
+      <div class="form-actions">
+        <a href="report.html" class="btn btn-primary">Report an Issue</a>
+        <a href="tickets.html" class="btn btn-outline">View Tickets</a>
+      </div>
+    </section>
+
+    <!-- About SDG 6 -->
+    <section class="card info-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About UN SDG 6</h2>
+      <p class="info-intro">
+        Sustainable Development Goal 6 aims to ensure availability and sustainable management of
+        water and sanitation for all. Reporting local problems quickly helps communities protect safe water.
+      </p>
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>What you can report</h3>
+          <p>Pipeline leaks, contaminated tap water, sewage overflow, blocked drains and areas with no water supply.</p>
+        </div>
+        <div class="info-box">
+          <h3>How it works</h3>
+          <p>Fill in the report form, get a ticket ID, then follow the ticket on the Tickets page until it is resolved.</p>
+        </div>
+        <div class="info-box">
+          <h3>Why location matters</h3>
+          <p>Your GPS location auto-fills the incident address, and live rainfall shows the risk of waterlogging nearby.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Clean Water &amp; Local Issue Reporter (SDG 6) &bull; Implemented with CO1–CO4 Client-Side JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
