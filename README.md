@@ -19,7 +19,7 @@ This platform bridges the gap between citizens and local authorities by providin
 
 Key Features
 
-• Instant Issue Reporting: Snap a photo, select a category (e.g., Water Contamination, Pipe Leak, Clogged Drain, Road/Infrastructure Damage), and auto-tag GPS coordinates.
+• Instant Issue Reporting: Select a category (e.g., Water Contamination, Pipe Leak, Clogged Drain, Road/Infrastructure Damage), and auto-tag GPS coordinates.
 • Interactive Community Map: View active and resolved reports in your neighborhood to stay informed about local water quality alerts and hazards.
 • Real-Time Status Tracking: Follow every report through clear stages (Submitted → In Progress → Resolved) for full accountability.
 • Community Verification & Upvoting: Residents can confirm nearby issues to help authorities prioritize urgent, high-impact problems.
