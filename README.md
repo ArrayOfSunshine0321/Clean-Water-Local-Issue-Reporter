@@ -27,12 +27,9 @@ Key Features
 
 Tech Stack
 
-Update this section with your actual frameworks and tools.
-• Frontend: React / Next.js / Flutter (choose yours)
-• Backend: Node.js / Express / Django / Firebase
+• Frontend: Html / Javascript / CSS
 • Database: PostgreSQL / MongoDB / Firestore
 • Maps & Geolocation: Google Maps API / Leaflet / Mapbox
-• Image Storage: Cloudinary / AWS S3 / Firebase Storage
 
 Getting Started
 
